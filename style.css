@@ -1,0 +1,75 @@
+/* Remise à zéro */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8eaf6;
+  background: linear-gradient(135deg, #0f172a, #312e81, #0f172a);
+}
+
+.carte {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px 22px;
+  background: #1e1b3a;
+  border: 1px solid #3f3a6b;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+}
+
+h1 { font-size: 1.35rem; text-align: center; }
+.sous-titre { margin: 8px 0 20px; text-align: center; color: #a5a3c9; font-size: .9rem; }
+
+/* Zone du résultat */
+.resultat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #0f0d24;
+  border: 1px solid #3f3a6b;
+  border-radius: 12px;
+}
+#motDePasse {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.1rem;
+}
+
+/* Indicateur de force */
+.force { display: flex; align-items: center; gap: 10px; margin: 12px 0 20px; font-size: .85rem; }
+.barre { flex: 1; height: 8px; background: #0f0d24; border-radius: 99px; overflow: hidden; }
+.niveau { height: 100%; width: 0; }
+#texteForce { min-width: 80px; text-align: right; }
+
+/* Critères */
+.longueur { display: flex; justify-content: space-between; margin-bottom: 8px; }
+input[type="range"] { width: 100%; accent-color: #818cf8; cursor: pointer; }
+
+fieldset { border: none; margin-top: 18px; }
+legend { font-weight: 600; margin-bottom: 8px; }
+fieldset label { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: #818cf8; }
+
+.erreur { min-height: 1.4em; margin: 8px 0; color: #fca5a5; font-size: .85rem; }
+
+/* Boutons */
+.btn {
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+.btn-copier { padding: 10px 14px; background: #4338ca; white-space: nowrap; }
+.btn-generer { width: 100%; padding: 14px; background: #6366f1; }
+
+/* Notification (cachée par défaut) */
+.toast { position: fixed; bottom: 24px; left: 50%; opacity: 0; pointer-events: none; }
