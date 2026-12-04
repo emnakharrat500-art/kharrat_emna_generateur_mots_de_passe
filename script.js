@@ -79,7 +79,74 @@ curseur.addEventListener("input", mettreAJour);
 document.querySelectorAll('input[type="checkbox"]').forEach((c) =>
   c.addEventListener("change", mettreAJour)
 );
- 
+let minuterieToast;
+let minuterieCopie;
+
+// Relance une animation CSS en retirant puis remettant la classe
+function animer(element, classe) {
+  element.classList.remove(classe);
+  void element.offsetWidth; // force le navigateur à recalculer
+  element.classList.add(classe);
+}
+
+function afficherToast(message, echec = false) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.toggle("echec", echec);
+  toast.classList.add("visible");
+  clearTimeout(minuterieToast);
+  minuterieToast = setTimeout(() => toast.classList.remove("visible"), 2000);
+}
+
+function reinitialiserBoutonCopier() {
+  clearTimeout(minuterieCopie);
+  btnCopier.classList.remove("ok");
+  btnCopier.textContent = "📋 Copier";
+}
+
+async function copier() {
+  if (!sortie.textContent) return;
+  try {
+    await navigator.clipboard.writeText(sortie.textContent);
+    reinitialiserBoutonCopier();
+    btnCopier.textContent = "✅ Copié !";
+    animer(btnCopier, "ok");
+    minuterieCopie = setTimeout(reinitialiserBoutonCopier, 1500);
+    afficherToast("Mot de passe copié !");
+  } catch {
+    // Si le navigateur refuse, on sélectionne le texte pour une copie manuelle
+    window.getSelection().selectAllChildren(sortie);
+    afficherToast("Copie impossible : fais Ctrl+C", true);
+  }
+}
+
+btnCopier.addEventListener("click", copier);
+
+Win tcollih : fi script.js (mode ✏️), fou9 el ligne // Premier mot de passe au chargement.
+
+Ba3d Commit changes... → message : Copie du mot de passe avec notification
+
+Ba3dha style.css → ✏️ → colli hedha fil e5er :
+
+css
+.btn-copier.ok { background: #15803d; }
+
+/* Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  padding: 12px 20px;
+  background: #15803d;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 30px);
+  transition: opacity .3s, transform .3s;
+  white-space: nowrap;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.toast.echec { background: #b91c1c; } 
 // Premier mot de passe au chargement
 mettreAJour();
  
