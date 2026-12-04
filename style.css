@@ -73,3 +73,21 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: #818cf8; }
 
 /* Notification (cachée par défaut) */
 .toast { position: fixed; bottom: 24px; left: 50%; opacity: 0; pointer-events: none; }
+.btn-copier.ok { background: #15803d; }
+
+/* Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  padding: 12px 20px;
+  background: #15803d;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 30px);
+  transition: opacity .3s, transform .3s;
+  white-space: nowrap;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.toast.echec { background: #b91c1c; }
