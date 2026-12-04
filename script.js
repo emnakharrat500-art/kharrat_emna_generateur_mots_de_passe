@@ -65,6 +65,7 @@ function mettreAJour() {
     sortie.textContent = "";
     $("erreur").textContent = "Coche au moins un type de caractères.";
     btnCopier.disabled = true;
+    animer(document.querySelector("fieldset"), "secoue");
     return;
   }
  
