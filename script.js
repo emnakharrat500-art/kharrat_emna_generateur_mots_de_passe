@@ -147,6 +147,11 @@ css
 }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 .toast.echec { background: #b91c1c; } 
+btnGenerer.addEventListener("click", () => {
+  reinitialiserBoutonCopier();
+  animer(zoneResultat, "nouveau");
+});
+
 // Premier mot de passe au chargement
 mettreAJour();
  
