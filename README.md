@@ -11,7 +11,7 @@ Application web qui génère des mots de passe aléatoires selon des critères c
 - Copie en un clic, animations CSS, interface responsive
  
 ## Technologies
-HTML, CSS et JavaScript pur, sans framework. Une seule page : `index.html` (avec `style.css` et `script.js`).
+HTML, CSS et JavaScript pur, sans framework. Une seule page : `index.html` (le HTML, le CSS et le JavaScript sont dans le même fichier).
  
 ## Nouveautés explorées
 - Utilisation de GitHub pour la première fois : créer un dépôt public et faire des commits
