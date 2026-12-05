@@ -30,5 +30,6 @@ HTML, CSS et JavaScript pur, sans framework. Une seule page : `index.html` (avec
 - Suivi d'un guide étape par étape avec l'aide d'un assistant IA
 - Ouverture du fichier puis utilisation du bouton crayon (Edit) pour le modifier
 - Ajout du nouveau code avant les dernières lignes de `script.js`, puis test de la page
+  
 
  
