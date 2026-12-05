@@ -29,6 +29,7 @@ h1 { font-size: 1.35rem; text-align: center; }
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-bottom: 20px;
   padding: 12px;
   background: #0f0d24;
   border: 1px solid #3f3a6b;
@@ -41,12 +42,6 @@ h1 { font-size: 1.35rem; text-align: center; }
   font-family: Consolas, "Courier New", monospace;
   font-size: 1.1rem;
 }
-
-/* Indicateur de force */
-.force { display: flex; align-items: center; gap: 10px; margin: 12px 0 20px; font-size: .85rem; }
-.barre { flex: 1; height: 8px; background: #0f0d24; border-radius: 99px; overflow: hidden; }
-.niveau { height: 100%; width: 0; }
-#texteForce { min-width: 80px; text-align: right; }
 
 /* Critères */
 .longueur { display: flex; justify-content: space-between; margin-bottom: 8px; }
@@ -67,13 +62,16 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: #818cf8; }
   font-weight: 600;
   color: #fff;
   cursor: pointer;
+  transition: transform .15s, filter .15s;
 }
+.btn:hover { filter: brightness(1.15); transform: translateY(-2px); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 .btn-copier { padding: 10px 14px; background: #4338ca; white-space: nowrap; }
 .btn-generer { width: 100%; padding: 14px; background: #6366f1; }
 
-/* Notification (cachée par défaut) */
-.toast { position: fixed; bottom: 24px; left: 50%; opacity: 0; pointer-events: none; }
-.btn-copier.ok { background: #15803d; }
+/* Copie réussie : bouton vert + petit "pop" */
+.btn-copier.ok { background: #15803d; animation: pop .3s; }
 
 /* Notification */
 .toast {
@@ -91,20 +89,14 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: #818cf8; }
 }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 .toast.echec { background: #b91c1c; }
-/* Animations des boutons (survol et clic) */
-.btn { transition: transform .15s, filter .15s; }
-.btn:hover { filter: brightness(1.15); transform: translateY(-2px); }
-.btn:active { transform: scale(.97); }
-.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 
-/* Nouveau mot de passe : apparition douce */
+/* Animations */
 @keyframes apparition {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .resultat.nouveau { animation: apparition .3s ease; }
 
-/* Aucun critère coché : secousse */
 @keyframes secoue {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-6px); }
@@ -112,11 +104,9 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: #818cf8; }
 }
 fieldset.secoue { animation: secoue .35s; }
 
-/* Copie réussie : petit "pop" */
 @keyframes pop {
   50% { transform: scale(1.12); }
 }
-.btn-copier.ok { animation: pop .3s; }
 
 /* Petits écrans */
 @media (max-width: 480px) {
