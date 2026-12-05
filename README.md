@@ -14,17 +14,21 @@ Application web qui génère des mots de passe aléatoires selon des critères c
 HTML, CSS et JavaScript pur, sans framework. Une seule page : `index.html` (avec `style.css` et `script.js`).
  
 ## Nouveautés explorées
-_À compléter avec ce que tu as réellement appris. Pistes présentes dans le code :_
-- API Clipboard (`navigator.clipboard`)
-- Animations avec `@keyframes` et `transition`
-- Mélange de Fisher-Yates
+- Utilisation de GitHub pour la première fois : créer un dépôt public et faire des commits
+- Manipulation du DOM avec JavaScript (`getElementById`, `textContent`, `addEventListener`)
+- Génération aléatoire avec `Math.random()`
+- Copie dans le presse-papiers avec `navigator.clipboard`
+- Animations CSS avec `@keyframes` et `transition`
+- Mise en ligne d'un site avec GitHub Pages
  
 ## Difficultés rencontrées
-_À compléter avec tes propres difficultés._
+- Comprendre le fonctionnement de GitHub (dépôt, fichiers, commits)
+- Trouver comment modifier un fichier existant
+- Savoir où placer le nouveau code dans `script.js` sans casser l'ancien
  
 ## Solutions apportées
-_À compléter : pour chaque difficulté, comment tu l'as résolue (recherche, test, documentation)._
- 
-## Limites
-`Math.random` n'est pas sûr sur le plan cryptographique (utiliser `crypto.getRandomValues` en production).
+- Suivi d'un guide étape par étape avec l'aide d'un assistant IA
+- Ouverture du fichier puis utilisation du bouton crayon (Edit) pour le modifier
+- Ajout du nouveau code avant les dernières lignes de `script.js`, puis test de la page
+
  
